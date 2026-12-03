@@ -98,3 +98,22 @@ def test_platform_selection_waits_for_react_state_to_settle():
     assert "input.disabled" in PUBLISH_WEB[request:settle]
     assert "Platform controls are missing" in PUBLISH_WEB[request:settle]
     assert '["xboxseriesx", "XBOX Series X/S"]' in PUBLISH_WEB
+
+
+def test_project_selection_invokes_verified_button_and_fails_closed():
+    select = PUBLISH_UI.split("function Select-ToolkitProjectFromBrowser {", 1)[1].split(
+        "function Find-DescendantByName", 1
+    )[0]
+    assert '-Names @("Select")' in select
+    assert "$selectButton.Current.ProcessId -eq $ProcessId" in select
+    assert "$selectButton.Current.IsEnabled" in select
+    assert "$selectInvoke.Invoke()" in select
+    assert "$selectButton.GetClickablePoint()" in select
+    assert '$hit.Current.Name -ne "Select"' in select
+    assert "clicking Select anyway" not in select
+
+    dialog = PUBLISH_UI.split('Save-DiagnosticScreenshot -Tag "02-after-select-project"', 1)[1].split(
+        'Save-DiagnosticScreenshot -Tag "04-after-dismiss-level-selector"', 1
+    )[0]
+    assert dialog.count("Find-ToolkitWindow") == 1
+    assert dialog.index("-ProjectName $ProjectName") < dialog.index("throw") < dialog.index("Dismiss-LevelSelector")

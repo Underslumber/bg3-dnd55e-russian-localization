@@ -809,33 +809,35 @@ function Select-ToolkitProjectFromBrowser {
     Invoke-MouseClick -X $cardX -Y $cardY
     Start-Sleep -Milliseconds 800
 
-    # Verify Select button is enabled (re-check via UIA on the card itself).
-    $selectEnabled = $false
+    # Use the actual enabled Select button; do not send an unverified coordinate click.
+    if (-not $browser -or -not $card) {
+        throw "Could not verify the exact Toolkit project card and its browser."
+    }
+    $browserElement = [System.Windows.Automation.AutomationElement]::FromHandle($browser.Handle)
+    $selectButton = $null
     $retryDeadline = (Get-Date).AddSeconds(15)
     do {
-        try {
-            $selectPoint = New-Object System.Windows.Point($selectX, $selectY)
-            $elemAtSelect = [System.Windows.Automation.AutomationElement]::FromPoint($selectPoint)
-            if ($elemAtSelect -and $elemAtSelect.Current.Name -eq "Select" -and $elemAtSelect.Current.IsEnabled) {
-                $selectEnabled = $true
-                Write-Diagnostic "Project card selected (Select button is enabled)."
-            }
-        } catch {
-            Write-Diagnostic "UIA FromPoint error: $($_.Exception.Message)"
-        }
-        if (-not $selectEnabled) {
-            Write-Diagnostic "Re-clicking card at ($cardX,$cardY)."
-            Invoke-MouseClick -X $cardX -Y $cardY
-            Start-Sleep -Seconds 2
-        }
-    } while (-not $selectEnabled -and (Get-Date) -lt $retryDeadline)
+        $selectButton = Find-ButtonByName -Root $browserElement -Names @("Select")
+        if ($selectButton -and $selectButton.Current.IsEnabled -and -not $selectButton.Current.IsOffscreen -and
+            $selectButton.Current.ProcessId -eq $ProcessId) { break }
+        $selectButton = $null
+        Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $retryDeadline)
+    if (-not $selectButton) { throw "Could not verify an enabled Select button for the Toolkit project." }
 
-    if (-not $selectEnabled) {
-        Write-Diagnostic "Could not confirm card selection via UIA; clicking Select anyway."
+    $selectInvoke = $null
+    if ($selectButton.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$selectInvoke)) {
+        Write-Diagnostic "Invoking the verified Toolkit project Select button via UI Automation."
+        $selectInvoke.Invoke()
+    } else {
+        $point = $selectButton.GetClickablePoint()
+        $hit = [System.Windows.Automation.AutomationElement]::FromPoint($point)
+        if (-not $hit -or $hit.Current.ProcessId -ne $ProcessId -or $hit.Current.Name -ne "Select") {
+            throw "Toolkit project Select button is not reachable at its clickable point."
+        }
+        Invoke-MouseClick -X ([int]$point.X) -Y ([int]$point.Y)
     }
 
-    Write-Diagnostic "Clicking 'Select project button' at absolute coordinates $selectX,$selectY."
-    Invoke-MouseClick -X $selectX -Y $selectY
 
     $waitStart = Get-Date
     $waitDeadline = $waitStart.AddSeconds(30)
@@ -1531,28 +1533,7 @@ try {
         Save-DiagnosticScreenshot -Tag "02-after-select-project"
         $toolkitSession = Find-ToolkitWindow -Path $resolvedBg3ToolPath -TimeoutSeconds 45 -ProjectName $ProjectName
         if (-not $toolkitSession) {
-            Write-Diagnostic "Project-name window search timed out; falling back to any Toolkit window by path."
-            $toolkitSession = Find-ToolkitWindow -Path $resolvedBg3ToolPath -TimeoutSeconds 20
-        }
-        if (-not $toolkitSession) {
-            Write-Diagnostic "Path-matched search timed out; trying any Glasses process regardless of path."
-            $deadline = (Get-Date).AddSeconds(15)
-            do {
-                $anyGlasses = Get-Process -Name "Glasses" -ErrorAction SilentlyContinue |
-                    Sort-Object StartTime -Descending | Select-Object -First 1
-                if ($anyGlasses) {
-                    Write-Diagnostic "Found Glasses pid=$($anyGlasses.Id) path='$($anyGlasses.Path)'."
-                    $anyWindow = Find-WindowByProcessId -ProcessId $anyGlasses.Id -TimeoutSeconds 10
-                    if ($anyWindow) {
-                        $toolkitSession = @{ Process = $anyGlasses; Window = $anyWindow }
-                        break
-                    }
-                }
-                Start-Sleep -Seconds 2
-            } while ((Get-Date) -lt $deadline)
-        }
-        if (-not $toolkitSession) {
-            throw "Toolkit main window was not found after coordinate project selection."
+            throw "Toolkit did not open the requested project '$ProjectName'; refusing to treat the project browser as the level selector."
         }
         $process = $toolkitSession.Process
         $window = $toolkitSession.Window
