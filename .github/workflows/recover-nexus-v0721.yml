@@ -1,0 +1,46 @@
+name: Recover Nexus publication v0.7.21
+on:
+  push:
+    branches: ['recovery/nexus-v0.7.21']
+    paths: ['.github/workflows/recover-nexus-v0721.yml']
+permissions:
+  contents: read
+concurrency:
+  group: recover-nexus-v0.7.21
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/recovery/nexus-v0.7.21' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    environment: NexusMods
+    steps:
+      - name: Verify target and download the existing release asset
+        shell: bash
+        env:
+          NEXUS_FILE_ID: ${{ vars.NEXUSMODS_FILE_ID || vars.NEXUSMODS_FILE_GROUP_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$NEXUS_FILE_ID" = 7312319
+          asset='DnD.5.5e.AIO.Russian.v0.7.21.zip'
+          gh release download v0.7.21 --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' 'daa9a1a6f5ffc5f7d2a9bfcc10d27469c2dffd155c00a84bd4b772506ff8b546' "$RUNNER_TEMP/$asset" | sha256sum --check --strict
+      - name: Publish the existing v0.7.21 archive to Nexus Mods
+        id: upload
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUSMODS_FILE_ID || vars.NEXUSMODS_FILE_GROUP_ID }}
+          filename: ${{ runner.temp }}/DnD.5.5e.AIO.Russian.v0.7.21.zip
+          version: '0.7.21'
+          display_name: DnD 5.5e AIO Russian v0.7.21.zip
+          description: GitHub release v0.7.21
+          category: main
+      - name: Verify Nexus version ID
+        shell: bash
+        env:
+          NEXUS_VERSION_ID: ${{ steps.upload.outputs.version_id }}
+        run: |
+          set -euo pipefail
+          [[ "$NEXUS_VERSION_ID" =~ ^[1-9][0-9]*$ ]]
+          printf 'Published Nexus version ID: %s\n' "$NEXUS_VERSION_ID"
