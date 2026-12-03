@@ -236,8 +236,16 @@ jobs:
       - name: Resolve Nexus upload metadata
         id: vars
         shell: pwsh
+        env:
+          # The existing group ID was verified as this mod's API File ID in Nexus Files > Advanced.
+          NEXUSMODS_FILE_ID: ${{ vars.NEXUSMODS_FILE_ID || vars.NEXUSMODS_FILE_GROUP_ID }}
         run: |
           $ErrorActionPreference = "Stop"
+          $fileId = ([string]$env:NEXUSMODS_FILE_ID).Trim()
+          if ($fileId -notmatch '^[1-9][0-9]*$') {
+              throw "Set NEXUSMODS_FILE_ID in the NexusMods environment to the current Nexus mod File ID from Files > Advanced (not the mod ID or version ID)."
+          }
+          "file_id=$fileId" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           $tagName = "${{ github.ref_name }}"
           if (-not $tagName) {
               throw "Git tag name is required for Nexus Mods upload."
@@ -259,69 +267,26 @@ jobs:
           "zip_name=$zipName" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Upload release to Nexus Mods
-        id: nexus_upload_1
-        continue-on-error: true
-        uses: Nexus-Mods/upload-action@v1.0.0-beta.4
+        id: nexus_upload
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          file_group_id: ${{ vars.NEXUSMODS_FILE_GROUP_ID }}
+          file_id: ${{ steps.vars.outputs.file_id }}
           filename: ${{ steps.vars.outputs.zip_path }}
           version: ${{ steps.vars.outputs.version }}
           display_name: ${{ steps.vars.outputs.zip_name }}
           description: GitHub release ${{ github.ref_name }}
-          file_category: main
-
-      - name: Wait before Nexus Mods upload retry
-        if: steps.nexus_upload_1.outcome == 'failure'
-        shell: pwsh
-        run: Start-Sleep -Seconds 30
-
-      - name: Retry Nexus Mods upload after transient failure
-        id: nexus_upload_2
-        if: steps.nexus_upload_1.outcome == 'failure'
-        continue-on-error: true
-        uses: Nexus-Mods/upload-action@v1.0.0-beta.4
-        with:
-          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          file_group_id: ${{ vars.NEXUSMODS_FILE_GROUP_ID }}
-          filename: ${{ steps.vars.outputs.zip_path }}
-          version: ${{ steps.vars.outputs.version }}
-          display_name: ${{ steps.vars.outputs.zip_name }}
-          description: GitHub release ${{ github.ref_name }}
-          file_category: main
-
-      - name: Wait before final Nexus Mods upload retry
-        if: steps.nexus_upload_1.outcome == 'failure' && steps.nexus_upload_2.outcome == 'failure'
-        shell: pwsh
-        run: Start-Sleep -Seconds 60
-
-      - name: Retry Nexus Mods upload one last time
-        id: nexus_upload_3
-        if: steps.nexus_upload_1.outcome == 'failure' && steps.nexus_upload_2.outcome == 'failure'
-        continue-on-error: true
-        uses: Nexus-Mods/upload-action@v1.0.0-beta.4
-        with:
-          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          file_group_id: ${{ vars.NEXUSMODS_FILE_GROUP_ID }}
-          filename: ${{ steps.vars.outputs.zip_path }}
-          version: ${{ steps.vars.outputs.version }}
-          display_name: ${{ steps.vars.outputs.zip_name }}
-          description: GitHub release ${{ github.ref_name }}
-          file_category: main
+          category: main
 
       - name: Confirm Nexus Mods upload
         shell: pwsh
+        env:
+          NEXUS_VERSION_ID: ${{ steps.nexus_upload.outputs.version_id }}
         run: |
-          $ErrorActionPreference = "Stop"
-          $outcomes = @(
-            "${{ steps.nexus_upload_1.outcome }}",
-            "${{ steps.nexus_upload_2.outcome }}",
-            "${{ steps.nexus_upload_3.outcome }}"
-          )
-
-          if ($outcomes -notcontains "success") {
-              throw "Nexus Mods upload failed after 3 attempts."
+          if ([string]$env:NEXUS_VERSION_ID -notmatch '^[1-9][0-9]*$') {
+              throw "Nexus Mods did not return a version ID. Check the file's version history before retrying."
           }
+          Write-Output "Nexus Mods version ID: $env:NEXUS_VERSION_ID"
 
   publish_to_modio:
     if: >-
