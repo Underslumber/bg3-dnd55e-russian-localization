@@ -6893,4 +6893,83 @@
   <content contentuid="hfc71b70fg84f7g411fg8be8g2c1e447133f8" version="1">Наносит урон силой вместо обычного типа урона.</content>
   <content contentuid="hfdb0feb9g1bf7g4a92g8635gf986328721d2" version="1">Метка еретика: безоружный удар</content>
   <content contentuid="hfded95d6g637bg4d7bgbc13ge6caab915654" version="1">Кошмар</content>
+  <content contentuid="h07a9dac8ga3d4g4328gb7afgc4fc4376be4f" version="1">Если заклинатель наносит урон этому существу броском атаки, оно получает дополнительно [1].</content>
+  <content contentuid="h082409bfg490fg4c86g8f58gd1f72e712c25" version="1">Поглощающий удар</content>
+  <content contentuid="h0bb0bc12gd2efg456ega545g9608af6b28c0" version="1">Наносит дополнительно [1] небожителям.</content>
+  <content contentuid="h0df057efgb3fbg4348g82b8g5265970daed1" version="1">Эта особенность заменяет «Лучистые удары».&lt;br&gt;&lt;br&gt;Когда вы попадаете по цели броском атаки, используя оружие ближнего боя или безоружный удар, цель получает дополнительно [1].</content>
+  <content contentuid="h0f34b272g0283g4f53ga6f0g7bb6017c7403" version="1">Когда вы получаете эту руну, а также всякий раз, когда вы завершаете долгий отдых, вы получаете временные ОЗ в количестве, равном вашему модификатору харизмы плюс ваш уровень паладина. Вы также получаете эти временные ОЗ всякий раз, когда доводите врага до 0 ОЗ.</content>
+  <content contentuid="h10c6c8afg6112g4c53gb22dg6943b3dbbacc" version="1">Руническая ковка: Мороз</content>
+  <content contentuid="h10e28227ge370g4c1bg8028gaecfa82f97aa" version="1">Вы и ваши союзники получаете устойчивость к холоду, некротическому и психическому урону, находясь в пределах вашей Ауры охраны.</content>
+  <content contentuid="h119b85a8g6df8g421fgbaffgd67775999d05" version="1">Сразу после того, как вы сотворите заклинание &lt;LSTag Type="Spell" Tooltip="Target_RuneStrike"&gt;Рунический удар&lt;/LSTag&gt;, вы можете израсходовать один заряд проведения клятвы, чтобы получить одно из следующих преимуществ в зависимости от руны, начертанной на вашем оружии.&lt;br&gt;&lt;br&gt;Кровь: вы восстанавливаете ОЗ в количестве, равном результату броска костей некротического урона вашего «Рунического удара» (не считая дополнительной кости против небожителей).&lt;br&gt;Мороз: цель вашего «Рунического удара» и каждый враг в эманации радиусом [1], исходящей от цели, получают [2].&lt;br&gt;Нечестивость: цель вашего «Рунического удара» проклята до конца вашего следующего хода. В следующий раз, когда проклятая цель совершает испытание, она вычитает 1d6 из результата броска, и проклятие прекращается.</content>
+  <content contentuid="h11a101ebgeaeeg4e37gabb2g479859e7cd03" version="1">Заклинания Клятвы эбенового клинка</content>
+  <content contentuid="h158c5411g4f01g4988g822fg455525661862" version="1">Порча расходится волнами в радиусе [1]. Каждое существо в этой области должно пройти испытание мудрости. При провале цель получает [2] и проклинается до конца вашего следующего хода. Если вы наносите урон проклятой цели броском атаки, она получает дополнительно [3]. При успехе цель получает только половину урона.</content>
+  <content contentuid="h1c67f150g1dfag49f3gb8f0g4e77fea60d62" version="1">Рунические удары</content>
+  <content contentuid="h1e75a75bgc964g4ff9g8affg2908abb957d8" version="1">Лик смерти</content>
+  <content contentuid="h22cfb6c4g8174g4a7ega578gffdfb45259f3" version="1">Руническая мощь</content>
+  <content contentuid="h23b0fdc7gcf16g428dgacb0g963d89fde967" version="1">Руническая ковка</content>
+  <content contentuid="h259bfcbbgb30fg4628g9776gc4596a02e5af" version="1">Урон увеличивается на 1d8 за каждый уровень ячейки заклинания выше 2-го.</content>
+  <content contentuid="h27ef06c9gfbe4g4f97g873cg95b96e2c78a9" version="1">Рунический удар: ответное действие</content>
+  <content contentuid="h2eb8cd37g3cacg47bbg94d1g88fa87886daa" version="1">Руническая мощь: Нечестивость</content>
+  <content contentuid="h342b0996gac6ag4bc3gbd2eg0cee35e8b300" version="1">Цель рунического удара</content>
+  <content contentuid="h3b3f5524gb14bg4339gb3a2g1a47c8200ee0" version="1">Поражен руническим ударом. Может стать целью для умений «Руническая мощь: Мороз» или «Руническая мощь: Нечестивость».</content>
+  <content contentuid="h3fb1d851gb6a6g4320gb296gd6ad2a9f8c2e" version="1">Рунический удар при критическом попадании</content>
+  <content contentuid="h3fd974a6gad6dg45e0g9f56g2120754496aa" version="1">Урон увеличивается на 1d8, а восстанавливаемые ОЗ — на 1d4 за каждый уровень ячейки заклинания выше 3-го.</content>
+  <content contentuid="h44dd924bgbb40g46c9gb5d3g592faf19c5ed" version="1">Вы используете энергию рун, чтобы приковать к себе врага. Цель должна преуспеть в испытании силы, иначе ее притянет прямо к вам на ближайшее свободное пространство в пределах [1] от вас.</content>
+  <content contentuid="h468cfe9dg639ag4cd6gb6f3g28c6e8859e7a" version="1">Руническая кара</content>
+  <content contentuid="h48d88f1ag8c81g4935g889ag8e8330b748a7" version="1">Цель вашего «Рунического удара» и каждый враг в области эманации [1], исходящей от цели, получают [2].</content>
+  <content contentuid="h4c0ae23fge494g44b8g9a13gd6e3c7588e3a" version="1">Урон увеличивается на 1d6 за каждый уровень ячейки заклинания выше 3-го.</content>
+  <content contentuid="h4d29c1dfg9264g47e3gaa46gb037a699ac06" version="1">Вы можете заменить свою руну на другую.</content>
+  <content contentuid="h4e15e4abg7decg49fegb0c7g9160ae14a0e3" version="1">Руническая ковка: Нечестивость</content>
+  <content contentuid="h4f8ef522gb42dg477bg96b8g7ddf8a378cf6" version="1">Получены &lt;LSTag Tooltip="TemporaryHitPoints"&gt;временные ОЗ&lt;/LSTag&gt; в количестве, равном сумме модификатора &lt;LSTag Tooltip="AbilityModifier"&gt;харизмы&lt;/LSTag&gt; и уровня паладина.</content>
+  <content contentuid="h50c2ecebg8071g4285gbcf4g99c21d81a796" version="1">Цель получает дополнительные [1] от атаки и должна преуспеть в испытании выносливости, иначе она получит состояние «Отравление» на 1 минуту. В конце каждого своего хода отравленная цель повторяет испытание, прекращая действие эффекта при успехе.</content>
+  <content contentuid="h534bdca1g30b3g4b44g8a2dg94cded4bd349" version="1">Скорость снижена вдвое.</content>
+  <content contentuid="h58b85395ge3fcg454ag896dg74040075d930" version="1">Ледяная коса</content>
+  <content contentuid="h5cdfa118g2089g47cdg8533g011e15c8de76" version="1">Аура смертоносной стойкости</content>
+  <content contentuid="h5e0b7675g8f24g414dg9dddg1093322e48ee" version="1">Можно потратить один заряд «Проведения обряда», чтобы получить преимущество в зависимости от руны, начертанной на оружии.</content>
+  <content contentuid="h60371358g1b11g494agb389g44473abd0324" version="1">Взмахнув оружием перед собой, вы выпускаете волну ледяного холода. Каждое существо в конусе [1] должно пройти испытание выносливости. При провале существо получает [2], а его скорость снижается на [3] на 1 минуту. При успехе существо получает только половину урона.</content>
+  <content contentuid="h65a94945g6d3bg4344g92e9g377693186d2c" version="1">Восстановите ОЗ в количестве, равном результату броска костей некротического урона только что примененного «Рунического удара» (дополнительная кость против небожителей не учитывается).</content>
+  <content contentuid="h6709c16fg95e3g479cgad11gc2dfded58d0d" version="1">Паладины, принесшие Клятву Эбенового Клинка, получают доступ к заклинанию &lt;LSTag Type="Spell" Tooltip="Target_DeathGrip"&gt;Хватка смерти&lt;/LSTag&gt; на 3-м уровне, &lt;LSTag Type="Spell" Tooltip="Target_DeathAndDecay"&gt;Смерть и разложение&lt;/LSTag&gt; на 5-м уровне и &lt;LSTag Type="Spell" Tooltip="Target_SummonUndead"&gt;Призыв нежити&lt;/LSTag&gt; на 9-м уровне.&lt;br&gt;&lt;br&gt;Они также получают заклинания в зависимости от руны, начертанной на их оружии.&lt;br&gt;Кровь: &lt;LSTag Type="Spell" Tooltip="Shout_VampiricBlood"&gt;Вампирская кровь&lt;/LSTag&gt; на 3-м уровне, &lt;LSTag Type="Spell" Tooltip="Target_SpiritualWeapon"&gt;Призрачное оружие&lt;/LSTag&gt; на 5-м уровне и &lt;LSTag Type="Spell" Tooltip="Target_LeechingStrike"&gt;Вампирский удар&lt;/LSTag&gt; на 9-м уровне.&lt;br&gt;Лед: &lt;LSTag Type="Spell" Tooltip="Target_ChainsOfIce"&gt;Ледяные оковы&lt;/LSTag&gt; на 3-м уровне, &lt;LSTag Type="Spell" Tooltip="Zone_Frostscythe"&gt;Ледяная коса&lt;/LSTag&gt; на 5-м уровне и &lt;LSTag Type="Spell" Tooltip="Shout_RemorselessWinter"&gt;Беспощадная зима&lt;/LSTag&gt; на 9-м уровне.&lt;br&gt;Нечестивость: &lt;LSTag Type="Spell" Tooltip="Target_ScourgeStrike"&gt;Удар Плети&lt;/LSTag&gt; на 3-м уровне, &lt;LSTag Type="Spell" Tooltip="Projectile_RayOfEnfeeblement"&gt;Луч слабости&lt;/LSTag&gt; на 5-м уровне и &lt;LSTag Type="Spell" Tooltip="Target_BestowCurse"&gt;Проклятие&lt;/LSTag&gt; на 9-м уровне.</content>
+  <content contentuid="h67c04a06g3568g4c27g9f74g7c124339fa40" version="1">Наложение рук</content>
+  <content contentuid="h67c8f516g3e69g415egb4fcge3e694e1a31a" version="1">Эта особенность заменяет «Кару» паладина.&lt;br&gt;&lt;br&gt;Вы можете применить &lt;LSTag Type="Spell" Tooltip="Target_RuneStrike_Paladin"&gt;Рунический удар&lt;/LSTag&gt;, не тратя ячейку заклинания. Вы восстанавливаете возможность использовать его таким образом после долгого отдыха.</content>
+  <content contentuid="h687234bfg8035g4ce4ga6b1g089b8cc0d63d" version="1">Ваше оружие наносит дополнительные [1], которые увеличиваются на [2] при атаке небожителей.</content>
+  <content contentuid="h699c67e8geb45g4b99ga94dg3eea687cd9bc" version="1">Ледяные оковы</content>
+  <content contentuid="h70521d31g0527g4019ga3f4g1e734a210a26" version="1">Клятва Черного Клинка объединяет свободных рыцарей смерти Азерота. Более не находясь под прямым контролем Короля-лича, они по-прежнему служат Болвару Фордрагону — сначала как агенты нового Короля-лича, а позже, после уничтожения Шлема Господства, как войска, преданные делу сдерживания Плети.</content>
+  <content contentuid="h73668188ge80bg49a3g8acdg06f265b1c4f1" version="1">Сила рун: Лед</content>
+  <content contentuid="h73951cb7g574ag43b0g8f55g3fb4a5a3d129" version="1">Урон от ваших атак оружием, заклинаний паладина и особенностей паладина игнорирует устойчивость к некротическому урону.&lt;br&gt;&lt;br&gt;Первое существо, по которому вы попадаете в каждый свой ход оружием со свойством «Тяжёлое», получает дополнительно [1].</content>
+  <content contentuid="h7a9daeb8g1269g4d2fgb478ga03f45a03cba" version="1">Лик смерти: Великое исцеление</content>
+  <content contentuid="h7e4c9548g11f9g433dg8b53g0ef14a63d6f7" version="1">Отравление. Повторяет испытание выносливости в конце каждого хода; в случае успеха эффект прекращается.</content>
+  <content contentuid="h892140a9g4480g4773gadd9g5f9416d8b256" version="1">Вы вытягиваете тепло из окружающих существ. Каждый враг в области эманации [1], исходящей от вас, должен пройти испытание выносливости. При провале он получает [2], а при успехе — половину этого урона. Независимо от результата испытания, скорость существа снижается до [3] до конца его следующего хода.</content>
+  <content contentuid="h896c5bd4g5ddcg4a3fg8845gce24cd0b1e8b" version="1">Сменить руну</content>
+  <content contentuid="h8dee0665g7178g49f9ga9e4g4c31b86c531b" version="1">Дает устойчивость к урону холодом, а также к некротическому и психическому урону.</content>
+  <content contentuid="h908a26e2g0ea7g4d23ga9f9g84a6d378994a" version="1">Метнуть некротическую энергию в существо, которое вы видите в пределах [1]. Оно должно пройти испытание выносливости, получая [2] при провале или половину этого урона при успехе.</content>
+  <content contentuid="h90f50b6dga591g4e04g9544g4b31d90bdc6e" version="1">Лик смерти: Великий урон</content>
+  <content contentuid="h9bd20f60gb1edg47ebgb8f6g6fc93029c7c0" version="1">Это ответное действие срабатывает только тогда, когда вы наносите &lt;LSTag Tooltip="CriticalHit"&gt;критический удар&lt;/LSTag&gt;.</content>
+  <content contentuid="h9efccf13g57f5g4b9dga337gec9cab5a7f9f" version="1">Удар Плети</content>
+  <content contentuid="ha0a77fdcgdf55g4390g9e8fgac0eb7dab67e" version="1">Гравирование рун: Кровь</content>
+  <content contentuid="haa06c9c6ga1f7g43b4gbd93gc39d27d1fc59" version="1">Лик смерти: Малый урон</content>
+  <content contentuid="had4d1764gcf9fg4647gbdd5g049c31eb3548" version="1">Смерть и разложение</content>
+  <content contentuid="hafb03fa9g42c6g486dgbc50g9b5b4fd7e5db" version="1">Сила рун: Кровь</content>
+  <content contentuid="hb30fcb4cg5673g4c53g926cg24ee7bdda930" version="1">Вычитает 1d6 из следующего испытания.</content>
+  <content contentuid="hb9e1be0egadcdg4a82g9ab7g405d264279a4" version="1">Критический рунический удар: Ответное действие</content>
+  <content contentuid="hbc842cfeg5026g479egbd25gd79dddc2bfb5" version="1">Урон увеличивается на 1d10 за каждый уровень ячейки заклинания выше 1-го.</content>
+  <content contentuid="hbd3095acg31fag4009g9133g9d94ad82d7d0" version="1">Цель получает дополнительные [1] от атаки, а вы восстанавливаете [2].</content>
+  <content contentuid="hbf4c85e6g3a18g4aafgbda6g57f065293085" version="1">Лик смерти: Малое исцеление</content>
+  <content contentuid="hc37b9af8g9e1ag45b5gb84eg4c54be387450" version="1">Выберите руну для нанесения на ваше оружие. Вы можете сменить руну при каждом повышении уровня.</content>
+  <content contentuid="hc485c21eg3ba1g4311g9fd3g49d64dff3a62" version="1">Используйте свое благословенное прикосновение, чтобы излечить существо или избавить его от всех болезней и ядов.</content>
+  <content contentuid="hc8257deeg7f48g4711g8d58ga2a0e3a09d33" version="1">Урон от ваших атак оружием, заклинаний паладина и особенностей паладина игнорирует устойчивость к урону холодом.&lt;br&gt;&lt;br&gt;Когда вы наносите удар оружием со свойством «Легкое», вы наносите дополнительные [1].</content>
+  <content contentuid="hcdb49b9fg83ccg4976g8c10gb031bfe77caf" version="1">Союзная нежить, которую вы видите в пределах [1], восстанавливает [2].</content>
+  <content contentuid="hcfcdb92fgb6d6g4b8ag85aag2840bdadf113" version="1">Рунический удар</content>
+  <content contentuid="hd00eafacg616ag4e80ga6d0g04f1e57dc9fc" version="1">Хватка смерти</content>
+  <content contentuid="hd51d1780ga5b2g427eg907egebaadb3e2a47" version="1">Скорость снижена до [1].</content>
+  <content contentuid="hdf2f704fg2552g452egb1f6g47cc579af6bd" version="1">Скорость снижена на 15 футов.</content>
+  <content contentuid="he1e3a77fg64cag4d71g963cg4ad5763af5b4" version="1">Клятва Черного Клинка</content>
+  <content contentuid="heb34ce55g390ag4b0fgb0c6g2ef98b87db93" version="1">Эта особенность заменяет «Наложение рук».&lt;br&gt;&lt;br&gt;Ваш тип существа меняется на «Нежить», и вы можете использовать &lt;LSTag Type="Spell" Tooltip="Target_DeathCoil"&gt;Лик смерти&lt;/LSTag&gt;, расходуя заряды «Наложения рук».</content>
+  <content contentuid="hecfba1c3g9ff6g4445g920ag697f3a863e94" version="1">Вы создаете ледяные цепи вокруг существа. Цель должна пройти испытание ловкости. При провале она получает [1], а ее скорость уменьшается вдвое до конца ее следующего хода. При успехе она получает только половину этого урона.</content>
+  <content contentuid="hed7efe9dgbacfg487dg91c6g8d92149ca6fa" version="1">Вампирическая кровь</content>
+  <content contentuid="hedba45ecgd48eg44ddg93deg63726acec2db" version="1">Цель вашего «Рунического удара» проклята до конца вашего следующего хода. В следующий раз, когда проклятая цель будет проходить испытание, она вычитает 1d6 из результата броска, и проклятие снимается.</content>
+  <content contentuid="hefb6a76agffa0g4febg99c5gc351840bc561" version="1">Беспощадная зима</content>
+  <content contentuid="hfc148a4dgb1d7g4b07gb4f8g25866082730b" version="1">Дополнительное исцеление увеличивается на 1d6 за каждый уровень ячейки заклинания выше 1-го.</content>
+  <content contentuid="hfcfcc03ag91b9g4530ga691g9f2359fceab9" version="1">Урон увеличивается на 1d6 за каждый уровень ячейки заклинания выше 1-го.</content>
+  <content contentuid="hfd7c88e6ge480g455bg870fg7547598f0af9" version="1">Метните сгусток некротической энергии в существо, которое вы видите в пределах [1]. Оно должно пройти испытание выносливости, получая некротический урон при провале или половину этого урона при успехе. Вместо этого вы можете заставить союзную нежить восстановить ОЗ.</content>
+  <content contentuid="hfed9e192g25bbg429bga252g1fe15983b218" version="1">На время действия ваш максимум ОЗ увеличивается на 10. Кроме того, каждый раз, когда вы восстанавливаете ОЗ, вы дополнительно восстанавливаете [1]. Это дополнительное исцеление срабатывает один раз за ход.</content>
 </contentList>
