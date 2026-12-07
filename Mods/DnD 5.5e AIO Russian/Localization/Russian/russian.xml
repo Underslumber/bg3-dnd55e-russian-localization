@@ -7061,4 +7061,7 @@
   <content contentuid="hf278d22ag52bdg426ega6fcgb35b695cc9de" version="1">Лунный огонь</content>
   <content contentuid="hf76b072dg8bc8g40c1gbcb8gbb158413f299" version="1">Скрытность в пустоте</content>
   <content contentuid="hfc34ecdeg88e0g45dcg8d6dg244e9b94956d" version="1">Вы получаете &lt;LSTag Tooltip="Advantage"&gt;преимущество&lt;/LSTag&gt; при следующем броске атаки.</content>
+  <content contentuid="h6fb442d6g453fg41b8gac71g7443589e068e" version="1">Когда вы видите, что бросок атаки поражает существо в пределах [2], вы ускоряете или замедляете атаку в мгновение перед ударом.&lt;br&gt;&lt;br&gt;Ускорение: если цель — враг, она получает дополнительно [1] урона от этой атаки. Тип этого дополнительного урона совпадает с типом урона от атаки.&lt;br&gt;&lt;br&gt;Замедление: если цель — союзник, уменьшите получаемый ею урон на [1] (минимум до 0 урона).</content>
+  <content contentuid="h87a9a26bgf664g4a5bg8db5g68c70ae71a53" version="1">Посвященный в магию: Ускорение/Замедление</content>
+  <content contentuid="hc14da53ag392cg41c3gb788gec2c8388268a" version="1">Ускорение/Замедление</content>
 </contentList>
