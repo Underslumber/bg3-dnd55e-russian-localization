@@ -170,9 +170,12 @@ def test_preflight_and_row_discovery_share_one_confirmed_login_recovery():
     ]
     preflight = PUBLISH_WEB[
         PUBLISH_WEB.index("const ensureAuthenticated = createSessionRecoveryController") :
-        PUBLISH_WEB.index("if (!sessionState.ready)")
+        PUBLISH_WEB.index("if (!sessionState.ready || sessionState.loginRequired)")
     ]
     assert "ensureAuthenticated(sessionState, 'preflight')" in preflight
+    assert "revalidateAdminSession" in preflight
+    assert "state?.ready || state?.loginRequired ? state : null" in PUBLISH_WEB
+    assert "Stage: discovering existing file" in PUBLISH_WEB
     assert row_discovery.index("readModioSessionState()") < row_discovery.index(
         "ensureAuthenticated(session, 'file row discovery')"
     ) < row_discovery.index("return evaluate(`(() => {")
@@ -189,6 +192,22 @@ const createSessionRecoveryController = {match.group(0)};
   );
   const ready = {{ ready: true, host: 'mod.io' }};
   const noLoginRecovery = await ensure(ready, 'preflight');
+  let adminRechecks = 0;
+  let silentLossRecoveries = 0;
+  const silentLossEnsure = createSessionRecoveryController(
+    async () => {{ silentLossRecoveries++; }},
+    async () => ({{ ready: true, host: 'mod.io' }}),
+    async () => {{
+      adminRechecks++;
+      return {{ ready: false, host: 'mod.io', loginRequired: true, loginRoute: true }};
+    }},
+  );
+  const silentLossRestored = await silentLossEnsure(
+    {{ ready: false, host: 'mod.io', loginRequired: false }}, 'preflight',
+  );
+  const stale = {{ready:true, loginRequired:true, host:'mod.io'}};
+  const staleEnsure = createSessionRecoveryController(async () => {{}}, async () => stale);
+  await require('node:assert/strict').rejects(staleEnsure(stale, 'preflight'), /did not restore/);
   let rowRecovered = false;
   const recovered = await ensure(
     {{ ready: false, host: 'mod.io', loginRequired: true, loginRoute: true }},
@@ -223,6 +242,7 @@ const createSessionRecoveryController = {match.group(0)};
   }}
   process.stdout.write(JSON.stringify({{
     recoveries, noLoginRecovery: noLoginRecovery.ready,
+    adminRechecks, silentLossRecoveries, silentLossRestored: silentLossRestored.ready,
     rowRecovered: recovered.ready, repeatedLossStopped: rowRecovered,
     preflightRecoveries, preflightConsumedBudget
   }}));
@@ -234,6 +254,9 @@ const createSessionRecoveryController = {match.group(0)};
     assert json.loads(result.stdout) == {
         "recoveries": 1,
         "noLoginRecovery": True,
+        "adminRechecks": 1,
+        "silentLossRecoveries": 1,
+        "silentLossRestored": True,
         "rowRecovered": True,
         "repeatedLossStopped": True,
         "preflightRecoveries": 1,
@@ -264,3 +287,70 @@ ensure({{ ready: false, host: 'other', loginRequired: false }}, 'row discovery')
         ["node", "-e", script], check=True, capture_output=True, text=True
     )
     assert json.loads(result.stdout) == {"recoveries": 0, "safeDiagnostic": True}
+
+
+def test_discovery_rechecks_silent_profile_before_reading_row():
+    start = PUBLISH_WEB.index("const rowState = await waitFor")
+    end = PUBLISH_WEB.index("if (!rowState.editAvailable)", start)
+    discovery = PUBLISH_WEB[start:end]
+    script = """
+const fileId = 8616102;
+const events = [];
+const readModioSessionState = async () => ({host:'mod.io',ready:false,loginRequired:false});
+const ensureAuthenticated = async (state, stage) => events.push(stage);
+const evaluate = async () => { events.push('row'); return {editAvailable:true}; };
+const waitFor = async (_, poll) => poll();
+(async () => {
+""" + discovery + """
+process.stdout.write(JSON.stringify(events));
+})();
+"""
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == ["file row discovery", "row"]
+
+
+def test_larian_transient_form_is_passive_and_persistent_form_stops():
+    recovery = PUBLISH_WEB[
+        PUBLISH_WEB.index("async function recoverModioSessionWithLarian()"):
+        PUBLISH_WEB.index("function createSessionRecoveryController")
+    ]
+    script = recovery + """
+const assert = require('node:assert/strict');
+const bg3PortalUrl = 'https://mod.io/g/baldursgate3?portal=studio';
+const timeoutSeconds = 30;
+let now = 0, persistent = false, clicks = 0, callback = false, reopened = false;
+Date.now = () => now;
+const sleep = async ms => { now += ms; };
+const call = async () => {};
+const waitFor = async (_, operation) => operation();
+const openFreshFileManager = async () => {
+  assert.equal(now, 18000);
+  reopened = true;
+};
+const readLoginActionState = async () => now === 0
+  ? {expectedContext:true, ssoCount:1}
+  : callback && now === 1000 ? {challenge:false}
+  : persistent || now < (callback ? 10000 : 3000)
+    ? {larianHost:true, challenge:true, approvalRequired:true}
+    : {challenge:false};
+const clickVisibleLarianSsoAction = async () => { clicks++; return 'clicked'; };
+const clickLarianApprovalAction = async () => assert.fail('clicked during challenge');
+const readModioSessionState = async () => {
+  if (callback && !reopened) return {host:'mod.io', ready:false, loginRequired:false};
+  assert.ok(!persistent && now >= 3000);
+  return {host:'mod.io', ready:true, loginRequired:false};
+};
+(async () => {
+  assert.equal((await recoverModioSessionWithLarian()).ready, true);
+  now = 0;
+  persistent = true;
+  await assert.rejects(recoverModioSessionWithLarian(), /requires account input/);
+  now = 0;
+  persistent = false;
+  callback = true;
+  assert.equal((await recoverModioSessionWithLarian()).ready, true);
+  assert.ok(reopened);
+  assert.equal(clicks, 3);
+})();
+"""
+    subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)

@@ -109,12 +109,14 @@ $arguments = @(
 )
 
 $output = & $nodePath @arguments
+foreach ($line in $output) {
+    if ($line) { Write-Host $line }
+}
 if ($LASTEXITCODE -ne 0) {
     throw "mod.io browser finalization failed with exit code $LASTEXITCODE."
 }
 $resultText = @($output | Where-Object { $_ })[-1]
 $result = $resultText | ConvertFrom-Json
-Write-Host "[publish-modio-web] $resultText"
 if ($result.status -notin @("published", "already_live", "whatif")) {
     throw "Unexpected mod.io browser finalization status: '$($result.status)'."
 }

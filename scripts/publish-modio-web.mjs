@@ -215,7 +215,9 @@ async function readModioSessionState() {
       .filter(Boolean).map((value) => String(value).replace(/\s+/g, ' ').trim()).filter(Boolean);
     return {
       ready: onModio && url.pathname === expectedAdminPath &&
-        pageText.includes('File manager') && pageText.includes('Admin'),
+          url.hash === '#files' && pageText.includes('File manager') && pageText.includes('Admin') &&
+          [...document.querySelectorAll('tr a[href*="/files/"][href*="/download"]')]
+            .some(link => visible(link.closest('tr'))),
       loginRequired: onModio && (loginRoute || ((modPath || gamePortalRoute) &&
         [...document.querySelectorAll('a, button, [role="button"]')].some((element) =>
           visible(element) && labelsOf(element).some((label) => /^(?:log in|sign in|войти)$/i.test(label))
@@ -427,6 +429,15 @@ async function clickLarianApprovalAction() {
   })()`);
 }
 
+async function openFreshFileManager() {
+  // Discard any stale document before checking the protected route, including
+  // when only the #files fragment would otherwise change.
+  await call("Page.navigate", { url: "about:blank" });
+  await waitFor("previous mod.io document to close", () =>
+    evaluate("location.href === 'about:blank'").catch(() => false), 150, 10);
+  await call("Page.navigate", { url: adminUrl });
+}
+
 async function recoverModioSessionWithLarian() {
   console.log('[publish-modio-web] Opening the BG3 portal, then following its Larian SSO link.');
   await call("Page.navigate", { url: bg3PortalUrl });
@@ -461,12 +472,23 @@ async function recoverModioSessionWithLarian() {
   const deadline = Date.now() + timeoutSeconds * 1000;
   let lastState = null;
   let lastModioState = null;
+  let challengeSince = null;
+  let returnedAt = null;
   while (Date.now() < deadline) {
     await sleep(1000);
     lastState = await readLoginActionState().catch(() => null);
+    if (!lastState || lastState.challenge || lastState.larianHost || lastState.ssoCount > 0) {
+      returnedAt = null;
+    }
     if (lastState?.challenge) {
+      // Larian briefly renders a login form even for a signed-in account.
+      // Only observe it. Never click or fill anything while it is visible.
+      challengeSince ??= Date.now();
+      if (Date.now() - challengeSince < 10000) continue;
       throw new Error('Larian authentication requires account input; stopping before mod.io publication.');
     }
+    if (!lastState) continue;
+    challengeSince = null;
     if (lastState?.larianHost && lastState.approvalRequired) {
       const approval = await clickLarianApprovalAction();
       if (approval !== 'clicked' && approval !== 'missing') {
@@ -475,27 +497,40 @@ async function recoverModioSessionWithLarian() {
     }
 
     lastModioState = await readModioSessionState().catch(() => null);
-    if (lastModioState?.ready) {
+    if (lastModioState?.ready && !lastModioState.loginRequired) {
       console.log('[publish-modio-web] mod.io session was restored through the BG3 portal Larian SSO.');
       return lastModioState;
     }
-    if (lastModioState?.host === 'mod.io' && !lastModioState.loginRequired) {
-      await call("Page.navigate", { url: adminUrl });
-      lastModioState = await waitFor('authenticated mod.io file manager after Larian SSO', async () => {
-        const current = await readModioSessionState().catch(() => null);
-        return current?.ready ? current : null;
-      }, 500, Math.min(timeoutSeconds, 45)).catch(() => null);
-      if (lastModioState?.ready) return lastModioState;
+    if (lastModioState?.host !== 'mod.io' || lastModioState.loginRequired || lastState.ssoCount > 0) {
+      returnedAt = null;
+      continue;
     }
+    // Let the OAuth callback finish before replacing its document.
+    returnedAt ??= Date.now();
+    if (Date.now() - returnedAt < 8000) continue;
+    await openFreshFileManager();
+    lastModioState = await waitFor('authenticated mod.io file manager after Larian SSO', async () => {
+      const current = await readModioSessionState().catch(() => null);
+      return current?.ready && !current.loginRequired ? current : null;
+    }, 500, Math.min(timeoutSeconds, 45)).catch(() => null);
+    if (lastModioState?.ready && !lastModioState.loginRequired) return lastModioState;
   }
   throw new Error('Timed out restoring mod.io through the BG3 portal Larian SSO. State: ' +
     JSON.stringify({ larian: lastState, modio: lastModioState }));
 }
 
-function createSessionRecoveryController(recover, navigateAndWaitForAdmin) {
+function createSessionRecoveryController(recover, navigateAndWaitForAdmin, revalidateAdminSession) {
   let recoveryUsed = false;
   return async function ensureAuthenticated(state, stage) {
-    if (state?.ready) return state;
+    if (state?.ready && !state.loginRequired) return state;
+    if (state && state.host !== 'mod.io') throw new Error('Unexpected host before mod.io recovery.');
+    // Silent expiry often leaves the old profile page rendered while protected admin
+    // navigation redirects to /login. Recheck the exact admin route once before
+    // deciding whether the SSO action is safe.
+    if (!state?.loginRequired && revalidateAdminSession) {
+      state = await revalidateAdminSession();
+      if (state?.ready && !state.loginRequired) return state;
+    }
     if (state?.host !== 'mod.io' || !state.loginRequired) {
       throw new Error(`mod.io session was lost during ${stage}; refusing SSO outside a confirmed mod.io login state. ` +
         JSON.stringify({ host: state?.host || 'unknown', loginRequired: Boolean(state?.loginRequired) }));
@@ -507,7 +542,7 @@ function createSessionRecoveryController(recover, navigateAndWaitForAdmin) {
     recoveryUsed = true;
     await recover();
     const restored = await navigateAndWaitForAdmin();
-    if (!restored?.ready) {
+    if (!restored?.ready || restored.loginRequired) {
       throw new Error(`mod.io session recovery did not restore the authenticated file manager before ${stage}. ` +
         JSON.stringify({ host: restored?.host || 'unknown', loginRequired: Boolean(restored?.loginRequired) }));
     }
@@ -516,32 +551,35 @@ function createSessionRecoveryController(recover, navigateAndWaitForAdmin) {
 }
 
 try {
-  await call("Page.navigate", { url: adminUrl });
+  await openFreshFileManager();
+  console.log('[publish-modio-web] Stage: preflight, navigating to exact mod admin route.');
   let sessionState = await waitFor("mod.io session state", async () => {
-    const state = await readModioSessionState();
+    const state = await readModioSessionState().catch(() => null);
     return state?.ready || state?.loginRequired ? state : null;
-  });
+  }, 500, Math.min(timeoutSeconds, 12)).catch(() => null);
+  const revalidateAdminSession = async () => {
+    console.log('[publish-modio-web] Rechecking the protected file manager after an inconclusive page.');
+    await openFreshFileManager();
+    return waitFor("mod.io login or authenticated file manager after admin re-navigation", async () => {
+      const state = await readModioSessionState().catch(() => null);
+      return state?.ready || state?.loginRequired ? state : null;
+    }, 500, Math.min(timeoutSeconds, 30)).catch(() => null);
+  };
   const ensureAuthenticated = createSessionRecoveryController(
     recoverModioSessionWithLarian,
     async () => {
-      await call("Page.navigate", { url: adminUrl });
+      await openFreshFileManager();
       return waitFor("authenticated mod.io file manager after Larian SSO recovery", async () => {
         const state = await readModioSessionState();
-        return state?.ready ? state : null;
+        return state?.ready && !state.loginRequired ? state : null;
       });
     },
+    revalidateAdminSession,
   );
-  if (sessionState.loginRequired) {
+  if (!sessionState?.ready || sessionState.loginRequired) {
     sessionState = await ensureAuthenticated(sessionState, 'preflight');
   }
-  if (!sessionState.ready) {
-    await call("Page.navigate", { url: adminUrl });
-    sessionState = await waitFor("authenticated mod.io file manager", async () => {
-      const state = await readModioSessionState();
-      return state?.ready ? state : null;
-    });
-  }
-  if (!sessionState.ready) {
+  if (!sessionState.ready || sessionState.loginRequired) {
     throw new Error('mod.io browser session preflight did not reach the authenticated file manager: ' + JSON.stringify(sessionState) + '.');
   }
 
@@ -556,14 +594,16 @@ try {
     );
     process.exitCode = 0;
   } else {
+    console.log(`[publish-modio-web] Stage: discovering existing file ${fileId} in the authenticated file manager.`);
     let notReadyPolls = 0;
     const rowState = await waitFor(`mod.io file ${fileId}`, async () => {
       const session = await readModioSessionState().catch(() => null);
-      if (session?.loginRequired) {
-        await ensureAuthenticated(session, 'file row discovery');
-      } else if (session && session.host !== 'mod.io') {
+      if (session && session.host !== 'mod.io') {
         throw new Error('mod.io file row discovery left the trusted mod.io context; refusing session recovery. ' +
           JSON.stringify({ host: session.host || 'unknown', loginRequired: Boolean(session.loginRequired) }));
+      }
+      if (session?.loginRequired || !session?.ready) {
+        await ensureAuthenticated(session, 'file row discovery');
       }
       return evaluate(`(() => {
         const anchor = [...document.querySelectorAll('a')]
@@ -590,7 +630,8 @@ try {
         }
         notReadyPolls += 1;
         if (notReadyPolls % 10 === 0) {
-          await call("Page.reload", { ignoreCache: true });
+          console.log('[publish-modio-web] File not editable yet; checking the protected route for stale session.');
+          await ensureAuthenticated(null, 'stale file list');
         }
         return null;
       });
