@@ -3036,7 +3036,7 @@
   <content contentuid="h420e8530gf543gee3dg23ebg5105a14fcc37" version="1">Изобретатель</content>
   <content contentuid="h4384deb8gd4a7ga350gf2e2g8caf15034794" version="1">Жезл боевого мага</content>
   <content contentuid="h45df701cg39aag071cg66aag602b1d91c8a1" version="1">Вы изучили мистические чертежи, которые используете для создания магических предметов.&lt;br&gt;&lt;br&gt;Создание предмета. Завершив долгий отдых, вы можете создать один или два различных магических предмета.&lt;br&gt;&lt;br&gt;Когда вы достигаете 6-го и 10-го уровней в этом классе, количество магических предметов, которые вы можете создать в конце долгого отдыха, увеличивается до трех и четырех соответственно.</content>
-  <content contentuid="h470004cfg4199g24dfg3a04ge1085900eaf7" version="2">Когда вы или существо, которое вы видите в пределах 30 футов от вас, проваливаете испытание, вы можете использовать ответное действие, чтобы добавить бонус к броску, что потенциально может привести к успеху. Бонус равен вашему модификатору интеллекта (минимум +1).&lt;br&gt;&lt;br&gt;Вы можете использовать это ответное действие количество раз, равное вашему модификатору интеллекта (минимум один раз). Вы восстанавливаете все израсходованные заряды после долгого отдыха.</content>
+  <content contentuid="h470004cfg4199g24dfg3a04ge1085900eaf7" version="3">Когда вы или существо, которое вы видите в пределах 30 футов от вас, проваливаете испытание, вы можете использовать ответное действие, чтобы добавить бонус к броску, что потенциально может привести к успеху. Бонус равен вашему модификатору интеллекта (минимум +1).&lt;br&gt;&lt;br&gt;Вы можете использовать это ответное действие количество раз, равное вашему модификатору интеллекта (минимум один раз). Вы восстанавливаете все израсходованные заряды после долгого отдыха.</content>
   <content contentuid="h48281e48g96a3g1f6dgdc66gbdf48065cede" version="1">Уровень 2: Алхимический кувшин</content>
   <content contentuid="h4b191d6dgbd05g6ddag5c61g939a2ce25012" version="1">Вы изучаете мистические чертежи магических предметов, что позволяет вам создавать их копии и наделять этими предметами себя или своих союзников. Созданный магический предмет теряет свою магию, когда вы завершаете долгий отдых.&lt;br&gt;&lt;br&gt;Вы можете создать только один экземпляр каждого скопированного предмета по завершении долгого отдыха. Существо может получать преимущество только от одного созданного предмета одновременно.&lt;br&gt;&lt;br&gt;Для создания каждого магического предмета требуется достижение определенного уровня изобретателя.</content>
   <content contentuid="h4dd05c9eg77b9gce4fg1fc8gd73ab0ee9845" version="1">Уровень 6: Магическая броня</content>
@@ -3188,7 +3188,7 @@
   <content contentuid="he2a10ea7ge923ge756g16a5gec995e896057" version="1">Вы проектируете свою броню так, чтобы она стала возвышающимся джаггернаутом в бою. Она обладает следующими особенностями:&lt;br&gt;&lt;br&gt;&lt;LSTag Type="Status" Tooltip="FORCE_DEMOLISHER"&gt;Силовой разрушитель&lt;/LSTag&gt;. Из вашей брони выдвигается магический таран или кувалда. Разрушитель считается простым оружием ближнего боя со свойством «Досягаемость» и при попадании наносит 1к10 урона силой. Если вы попадаете по существу, чей размер как минимум на один меньше вашего, вы можете оттолкнуть его на расстояние до 10 футов прямо от себя или притянуть его к себе на расстояние до 10 футов.&lt;br&gt;Исполинский рост. Бонусным действием вы трансформируете и увеличиваете свою броню на 1 минуту.</content>
   <content contentuid="heba7c958g5e2egaf60gaed7g5b1af3b11e89" version="1">Лазутчик</content>
   <content contentuid="hee79b7c5g14dagd8ecg3444ge2c7d3d25745" version="1">При достижении определенных уровней изобретателя у вас всегда будут подготовлены определенные заклинания, указанные в таблице заклинаний бронника. На 3-м уровне вы получаете заклинания «Волшебная стрела» и «Громовая волна». На 5-м уровне вы получаете «Зеркальное отражение» и «Разбивающий звук». На 9-м уровне вы получаете «Гипнотический узор» и «Удар молнии».</content>
-  <content contentuid="hf03822e2g7af0g67edg9165g36461a798fbc" version="4">Ваша магическая броня получает дополнительные преимущества в зависимости от ее модели, как описано ниже.&lt;br&gt;&lt;br&gt;Джаггернаут. Кость урона вашего силового разрушителя увеличивается до 2к6 урона силой. Кроме того, ваша досягаемость увеличивается на 10 футов.&lt;br&gt;&lt;br&gt;Страж. Кость урона вашего громового импульса увеличивается до 1к10 урона громом. Кроме того, всякий раз, когда видимое вами существо перемещается в пределах 5 футов от вас, вы можете совершить по нему внеочередную атаку.&lt;br&gt;&lt;br&gt;Лазутчик. Кость урона вашего метателя молний увеличивается до 2к6 урона молнией. Любое существо, получившее урон молнией от вашего метателя молний, становится шокированным.</content>
+  <content contentuid="hf03822e2g7af0g67edg9165g36461a798fbc" version="5">Ваша магическая броня получает дополнительные преимущества в зависимости от ее модели, как описано ниже.&lt;br&gt;&lt;br&gt;Джаггернаут. Кость урона вашего силового разрушителя увеличивается до 2к6 урона силой. Кроме того, ваша досягаемость увеличивается на 10 футов.&lt;br&gt;&lt;br&gt;Страж. Кость урона вашего громового импульса увеличивается до 1к10 урона громом. Кроме того, всякий раз, когда видимое вами существо перемещается в пределах 5 футов от вас, вы можете совершить по нему внеочередную атаку.&lt;br&gt;&lt;br&gt;Лазутчик. Кость урона вашего метателя молний увеличивается до 2к6 урона молнией. Любое существо, получившее урон молнией от вашего метателя молний, становится шокированным.</content>
   <content contentuid="hf3fe4a85g4138g5242g327fgacf6ace676c1" version="1">Улучшенный громовой импульс</content>
   <content contentuid="hf5b8251dg37fag23degfd61gb647962089e3" version="1">Исполинский рост</content>
   <content contentuid="h90cf192bga720g4832g6e4dg0c99af7066d2" version="1">Адреналиновый рывок</content>
@@ -3212,7 +3212,7 @@
   <content contentuid="hd790e5deg5793ge1d8gfbc7gad8509c9beea" version="1">Взрывная пушка</content>
   <content contentuid="he4ee4e0eg19a4gb02cgb58agdfdbd170d103" version="1">Артиллерист специализируется на использовании магии для метания энергии, снарядов и взрывов на поле боя.</content>
   <content contentuid="heb8b42dfgf791g5695g2d5bg94d944d01b24" version="1">Артиллерист</content>
-  <content contentuid="hee38cff0g9a4fg5a8dgfbf6g69eae04525e5" version="1">Вы можете создать крошечную потустороннюю пушку в своей руке. Вы определяете ее внешний вид и то, как вы ее носите, включая ее форму (например, наличие ножек или колес).</content>
+  <content contentuid="hee38cff0g9a4fg5a8dgfbf6g69eae04525e5" version="2">Вы можете создать крошечную потустороннюю пушку в своей руке. Вы определяете ее внешний вид и то, как вы ее носите, включая ее форму (например, наличие ножек или колес).</content>
   <content contentuid="h2d267dedgfd4eg89d7g9e6eg23e63c2ef056" version="2">Этот серп с серебряным лезвием мягко мерцает в лунном свете.</content>
   <content contentuid="h57be1335ga707gde5ag1346g356ac10f28b0" version="2">Лунный серп</content>
   <content contentuid="h65c236c4gca30g9d80g8ce9geda1067e572a" version="1">Лунный серп</content>
@@ -6253,7 +6253,7 @@
   <content contentuid="hb5143204gdc23gebe2gca0eg5d91a684a2ea" version="3">Сияющий разрушитель</content>
   <content contentuid="hecaf5e04gad04gaff1g8fecg4be3a059172e" version="1">Громобус</content>
   <content contentuid="h4fa901e9gdd45g97b3g965agcde6f7c125a1" version="1">Магия жестянщика</content>
-  <content contentuid="hc7ee220dg7551gb43fgcbb6gd0ce60b776ec" version="3">Вы можете создавать инструменты, такие как лопата, с помощью магии. Эти инструменты позволяют выполнять задачи, например, раскапывать кучу земли, даже если у вас нет настоящего инструмента. Призванный инструмент исчезает, как только вы закончите его использовать.</content>
+  <content contentuid="hc7ee220dg7551gb43fgcbb6gd0ce60b776ec" version="4">Вы можете создавать инструменты, такие как лопата, с помощью магии. Эти инструменты позволяют выполнять задачи, например, раскапывать кучу земли, даже если у вас нет настоящего инструмента. Призванный инструмент исчезает, как только вы закончите его использовать.</content>
   <content contentuid="h139f969fgc335g4103gb166gab78b11615bb" version="1">Свиток «Мучение»</content>
   <content contentuid="h1e689baeg1abeg40b3g98e9gdf6e888d3ae3" version="1">У вас есть &lt;LSTag Type="Passive" Tooltip="HalfCover"&gt;половинное укрытие&lt;/LSTag&gt; и &lt;LSTag Tooltip="Resistant"&gt;устойчивость&lt;/LSTag&gt; к урону холодом, молнией и лучистому урону.</content>
   <content contentuid="h2345f2b8gcb85g4637g8611g97c1a159d580" version="1">Мучение</content>
@@ -7747,4 +7747,154 @@
   <content contentuid="hfd7f8741g85a8gf8e2g88a5g766f77dc7f02" version="1">Ваша кисть и предплечье превращаются в арбалет из мышц и сухожилий, стреляющий сгустками желчи. Этот «Пускатель внутренностей» функционирует как простое дальнобойное оружие с нормальной дистанцией [1] и максимальной дистанцией [2], нанося 1d6 урона кислотой при попадании.&lt;br&gt;&lt;br&gt;Один раз за ход, когда вы поражаете существо атакой из этого пускателя, вы можете нанести цели дополнительные 1d6 урона кислотой.</content>
   <content contentuid="hfda9fb00g411bg03cega329g8180f295bbc9" version="2">Медитируйте, чтобы восстановить все израсходованные кости псионической энергии. Можно использовать один раз за долгий отдых вне боя.</content>
   <content contentuid="hfe2ece04g00f8g4565ga5ceg24a2a6471db1" version="1">Когда вы наносите урон скрытой атакой, вы можете отказаться от ее дополнительного урона. В этом случае цель должна преуспеть в испытании выносливости, иначе она станет парализованной до конца вашего следующего хода.&lt;br&gt;&lt;br&gt;Также работает, если ваш союзник находится в пределах [1] от цели и у вас нет &lt;LSTag Tooltip="Disadvantage"&gt;помехи&lt;/LSTag&gt;.</content>
+  <content contentuid="h01ceb018gebbeg5f12g904bg0335708df6b9" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_ArcaneLock"&gt;Волшебный замок&lt;/LSTag&gt;.</content>
+  <content contentuid="h040e057eg18f3g568ega631g78d61c16a3b6" version="1">Предмет для хранения заклинаний: Артиллерист</content>
+  <content contentuid="h04b50701g5b05g59eag80a3gf8b60524bc7f" version="1">Ядро заклинания «Молниевая стрела»</content>
+  <content contentuid="h09b25148gab5ag5429gaadcg5da96063cf8c" version="1">Ядро заклинания «Низшее восстановление»</content>
+  <content contentuid="h0a44c3acgf03ag5c7egb8f8g6f7c9712b7ce" version="1">Ядро заклинания «Громовая волна»</content>
+  <content contentuid="h0c24b13ag5d9dg56aag9eadg1d6c3c7b84b1" version="1">Ядро заклинания «Полёт»</content>
+  <content contentuid="h0c914dcag7e96g574cg9fadg32cc2284b3d4" version="1">Ядро заклинания «Волшебный замок»</content>
+  <content contentuid="h1046cd16g491eg5f27g8bafg9282be48679e" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_Blink"&gt;Мерцание&lt;/LSTag&gt;.</content>
+  <content contentuid="h10b497a9g2f26g587egac5dg4cfbe478a2e4" version="1">Ядро заклинания «Сияющая кара»</content>
+  <content contentuid="h11ecca6agc8e2g5034gb9c8g7e7e9a01ecd9" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Catnap"&gt;Короткий сон&lt;/LSTag&gt;.</content>
+  <content contentuid="h11f9b179g6e95g46daga6f5g1ebff480df41" version="1">Пушка испускает всплеск положительной энергии, который дает каждому союзнику (кроме самой пушки) в пределах [1] от нее количество Временных ОЗ, равное 2d8 плюс ваш модификатор Интеллекта (минимум +1).</content>
+  <content contentuid="h14275b88gf9cfg5308g8cafg274262bf707b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_DragonsBreath_Acid"&gt;Дыхание дракона&lt;/LSTag&gt;.</content>
+  <content contentuid="h145cea93g04e5g5315g8883g1115f4745400" version="1">Ядро заклинания «Паутина»</content>
+  <content contentuid="h148c99ccge8b2g5b48g85aag6c82fd094727" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Sanctuary"&gt;Убежище&lt;/LSTag&gt;.</content>
+  <content contentuid="h15f1e063g0e2bg581fg8dafge25f89a3ffa4" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_WardingBond"&gt;Охраняющая связь&lt;/LSTag&gt;.</content>
+  <content contentuid="h179f9277g2c86g56cbga6fega7cb2dc8475b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_HeatMetal"&gt;Раскалённый металл&lt;/LSTag&gt;.</content>
+  <content contentuid="h17b9854cgba8dg56b4g9825g758f9521423a" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_FaerieFire"&gt;Фейское сияние&lt;/LSTag&gt;.</content>
+  <content contentuid="h17fefdaeg04b3g5ac2g9962gf15c5217071d" version="1">Ядро заклинания «Луч болезни»</content>
+  <content contentuid="h19d3f5ecg6b16g4103ga16cg4a7604268ff2" version="1">Наведение пушки</content>
+  <content contentuid="h1a4a5752g57d3g5e7cg9c59g47374a2dc1ab" version="1">Создать предмет для хранения заклинаний: Боевой кузнец</content>
+  <content contentuid="h1b317abcg6838g4d06g9e2bg4251a2d6158c" version="1">Приказ Изобретателя не достигает пушки. Она не может действовать, пока Изобретатель находится дальше чем в [1] от нее или если у него не осталось бонусных действий.</content>
+  <content contentuid="h1b79f33dge0a5g57a1ga259g052126874f6a" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_Blur"&gt;Размытый образ&lt;/LSTag&gt;.</content>
+  <content contentuid="h1ccd99e9g7ec7g5f1dg89b6g1f89bdce26ea" version="1">Ядро заклинания: Возрождение</content>
+  <content contentuid="h1eb4d0d6gf39ag59a5g84ffg06bb7b24e192" version="1">Сохраните заклинание 1–3 уровня из списка заклинаний Боевого кузнеца в ядре заклинания.</content>
+  <content contentuid="h2222c095ga907g5eedga371gfb1be2f85356" version="1">Ядро заклинания: Волшебная стрела</content>
+  <content contentuid="h22d1fd7ega329g5363gb141g0831b5e72637" version="1">Ядро заклинания: Удар молнии</content>
+  <content contentuid="h246f1a2dg954eg5328gb7d7gfe9cedde2067" version="1">Ядро заклинания: Пылающая сфера</content>
+  <content contentuid="h25975cc3g13dfg5337g99dcg250f2d0e98c2" version="1">Сохраните заклинание 1–3 уровня из списка заклинаний Армировщика в ядре заклинания.</content>
+  <content contentuid="h26731bbfg33cfg55d7g9a4bg2240e6998ac0" version="1">Ядро заклинания: Размытый образ</content>
+  <content contentuid="h26e18f13g469dg5a7ag8d5cg1905b78698c5" version="1">Ядро заклинания: Короткий сон</content>
+  <content contentuid="h2a5fdc81g4c9dg522cg9fc6g20033f5673ba" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_BallisticSmite_Acid"&gt;Баллистическая кара&lt;/LSTag&gt;.</content>
+  <content contentuid="h2e1da511g5bfcg536cgaab7g48679c7f1138" version="1">Ядро заклинания: Плавное падение</content>
+  <content contentuid="h325aabc4g81f3g5117g9779g18d2e7479909" version="1">Вы также можете сохранять заклинания Алхимика 1–3 уровня в ядре заклинания.</content>
+  <content contentuid="h328ce397g7fcfg51c9g92a4ge6cb95b82211" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_MagicWeapon"&gt;Волшебное оружие&lt;/LSTag&gt;.</content>
+  <content contentuid="h32dd3f21g06d9g51c2g84cag23e0d7e77c75" version="1">Ядро заклинания: Опаляющий луч</content>
+  <content contentuid="h359761dbg44ebg5429g9a22g2305aa385b8b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_AuraOfVitality"&gt;Аура жизненной силы&lt;/LSTag&gt;.</content>
+  <content contentuid="h3795eb25g183bg525ag9d45g8243be8d6492" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_HypnoticPattern"&gt;Гипнотический узор&lt;/LSTag&gt;.</content>
+  <content contentuid="h3a0bf54fgdbe8g5923g8d12ga670ad218d4a" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_HealingWord_Mass"&gt;Массовое исцеляющее слово&lt;/LSTag&gt;.</content>
+  <content contentuid="h3a2412b0g9488g5fbcg8a87g2d91f9c190d1" version="1">Вы также можете сохранять заклинания Боевого кузнеца 1–3 уровня в ядре заклинания.</content>
+  <content contentuid="h3a3800e8gddb5g5757ga40bg60b1b22de70f" version="1">Ядро заклинания: Видение невидимого</content>
+  <content contentuid="h3a72b43cg11ceg5154g8f92gc9451af79c05" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Teleportation_Revivify"&gt;Возрождение&lt;/LSTag&gt;.</content>
+  <content contentuid="h3b2d5375g869eg58b1ga8a1g472907f9093f" version="1">Ядро заклинания: Героизм</content>
+  <content contentuid="h3c52ae8cg1c2eg5b91g9328ge060704f190b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_EnlargeReduce"&gt;Увеличение/уменьшение&lt;/LSTag&gt;.</content>
+  <content contentuid="h400c42e2gb90cg5d0bg8705g842813136200" version="1">Ядро заклинания: Катапульта</content>
+  <content contentuid="h416351bcg4dd4g51e8ga0f5g1755562495aa" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Shatter"&gt;Разбивающий звук&lt;/LSTag&gt;.</content>
+  <content contentuid="h43ee0a94ga39ag50f1g90dagf0664f9c8b81" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_AshardalonsStride"&gt;Поступь Ашардалона&lt;/LSTag&gt;.</content>
+  <content contentuid="h45d2ff7fgc5deg58ecgaa2cg7b6fc6d0e75a" version="1">Ядро заклинания: Мерцание</content>
+  <content contentuid="h4647c975gfe95g5b3eg95e4gbbbb4753c57a" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Zone_LightningBolt"&gt;Удар молнии&lt;/LSTag&gt;.</content>
+  <content contentuid="h47b52a19ga7f7g5eecg9ad9gb4747b601eb5" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Jump"&gt;Усиленный прыжок&lt;/LSTag&gt;.</content>
+  <content contentuid="h4996925eg2271g55dcga90bg161c40c3da28" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Zone_Thunderwave"&gt;Громовая волна&lt;/LSTag&gt;.</content>
+  <content contentuid="h4ff0276cg73ecg5610g8110gc6aa8c8171b6" version="1">Предмет для хранения заклинаний: Боевой кузнец</content>
+  <content contentuid="h513f3527g78d5g5c9ag99dcg0fef9fefbf31" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_CureWounds"&gt;Исцеление ран&lt;/LSTag&gt;.</content>
+  <content contentuid="h54881d16gfe00g5343g8d8eg489c1279fa72" version="1">Ядро заклинания: Маскировка</content>
+  <content contentuid="h554a41a4gac7eg53b0ga558g986e9d9f84c9" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_GaseousForm"&gt;Газообразная форма&lt;/LSTag&gt;.</content>
+  <content contentuid="h55693e91g7e6fg5dcegbec0g0b3b6be34fbf" version="1">Ядро заклинания: Защита от энергии</content>
+  <content contentuid="h55cd0019g9dc6g5347g9318gc6d28a06ff69" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_MagicMissile"&gt;Волшебная стрела&lt;/LSTag&gt;.</content>
+  <content contentuid="h5788d2aagf814g5922g806ag391b4d8fd859" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_Catapult"&gt;Катапульта&lt;/LSTag&gt;.</content>
+  <content contentuid="h59250746g25a4g5ddbg88d8gb633d15ea516" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_HealingWord"&gt;Исцеляющее слово&lt;/LSTag&gt;.</content>
+  <content contentuid="h5b70b420g55d1g5af1g82c0g1637399d6503" version="1">Ядро заклинания: Баллистическая кара</content>
+  <content contentuid="h5bda3a19ga3d0g4f3fg812fg183cdfc81e67" version="1">Когда вы или существо, которое вы видите в пределах [1] от вас, проваливаете испытание, вы можете использовать ответное действие, чтобы добавить бонус к броску, что потенциально может привести к успеху. Бонус равен вашему модификатору интеллекта (минимум +1).&lt;br&gt;&lt;br&gt;Вы можете использовать это ответное действие количество раз, равное вашему модификатору интеллекта (минимум один раз). Вы восстанавливаете все израсходованные заряды после долгого отдыха.</content>
+  <content contentuid="h5dfb13e1g6827g53a9g88c7g2a9dca38c439" version="1">Ядро заклинания: Едкое варево Таши</content>
+  <content contentuid="h65a149dcg5574g5a2bgaf14g88f3cf17a0fe" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Darkvision"&gt;Ночное зрение&lt;/LSTag&gt;.</content>
+  <content contentuid="h6740b479g49e1g5f16gbb4eg4e25310da9f0" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_ExpeditiousRetreat"&gt;Поспешное отступление&lt;/LSTag&gt;.</content>
+  <content contentuid="h68ffe74bg739fg504cgb50dg70ce46948000" version="1">Ядро заклинания: Рассеивание магии</content>
+  <content contentuid="h6ad7706dg4480g522bg8d34gcfdab922140e" version="1">Создание предмета с хранилищем заклинаний: Армировщик</content>
+  <content contentuid="h6d7e68a3g5c5bg547bgbe3dg6b751e914baf" version="1">Ядро заклинания: Ночное зрение</content>
+  <content contentuid="h6ebb0564gdf5bg5c26ga79cg1a550b0f2eab" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_MirrorImage"&gt;Зеркальное отражение&lt;/LSTag&gt;.</content>
+  <content contentuid="h6ecb1783g2f6eg5cc8g8714g3177cd7a7166" version="1">Ядро заклинания: Защита от яда</content>
+  <content contentuid="h6f2914d6gb3bbg5c4dg974dgd04bb17bbfa6" version="1">Ядро заклинания: Огненные стрелы</content>
+  <content contentuid="h70135bc5g3c91g5240g9c44gf2dd9b6f1ae4" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_FlamingSphere"&gt;Пылающая сфера&lt;/LSTag&gt;.</content>
+  <content contentuid="h71b2f4a5g1bb1g5eabg9063gcd6403997c1d" version="1">Вы также можете хранить в ядре заклинания заклинания Артиллериста 1–3 уровней.</content>
+  <content contentuid="h71ca53eeg2c3fg5cf9ga0b6g53420d014568" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_ProtectionFromEnergy"&gt;Защита от энергии&lt;/LSTag&gt;.</content>
+  <content contentuid="h72395945g72deg5d6egb3cagd028dfcc5ea9" version="1">Ядро заклинания: Охраняющая связь</content>
+  <content contentuid="h745efe34g8341g52d3gb75egb82697bf99f1" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Web"&gt;Паутина&lt;/LSTag&gt;.</content>
+  <content contentuid="h74989e4dgd12fg5b1cga187g767b0f057ab4" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Heroism"&gt;Героизм&lt;/LSTag&gt;.</content>
+  <content contentuid="h756c9c82g4751g52a9gb28fgf03c9a7e90c7" version="1">Ядро заклинания: Ложная жизнь</content>
+  <content contentuid="h7855d513g9448g55aaga9c6g9d8903fb9655" version="1">Ядро заклинания: Усиление характеристики</content>
+  <content contentuid="h7bd598c6g7dceg598bga08fgfee6ba32c99e" version="1">Создание предмета с хранилищем заклинаний: Артиллерист</content>
+  <content contentuid="h827b0ddcg5831g5f1dg81f3gceb8c9b21267" version="1">Ядро заклинания: Исцеляющее слово</content>
+  <content contentuid="h84007e8dg3975g55e6gb23fgee805e6d044e" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_ScorchingRay"&gt;Опаляющий луч&lt;/LSTag&gt;.</content>
+  <content contentuid="h847f27f9g6eaag5420gb55ag6b43a97c7928" version="1">Ядро заклинания: Фейское сияние</content>
+  <content contentuid="h87642288g6de6g5e46g9f9egde586a8c6550" version="1">Магическое ядро, заряженное хранящимся в нем заклинанием.</content>
+  <content contentuid="h8fbff0b5g392dg5045gad64g7aaa5a6b2548" version="1">Ядро заклинания: Поступь Ашардалона</content>
+  <content contentuid="h92eef1a2gfd89g5ecdg930bg8dbb404e2e48" version="1">Сохраните заклинание 1–3 уровня из списка заклинаний алхимика в ядре заклинания.</content>
+  <content contentuid="h96080455gbe64g47dcga4eeg1fe8b357c8e4" version="1">Связь приказа разорвана</content>
+  <content contentuid="h97554e06ga1b3g5769ga0f3ge00fdaa89312" version="1">Ядро заклинания: Кислотная стрела Мелфа</content>
+  <content contentuid="h98661320g2c38g5bddg8912ge27c2220a45e" version="1">Ядро заклинания: Газообразная форма</content>
+  <content contentuid="h986ca87eg4b22g51e4g9cc1gf3f4b1b1d552" version="1">Ядро заклинания: Зеркальное отражение</content>
+  <content contentuid="h99c9119fgbaa2g56b7g9d8age93f472aef02" version="1">Ядро заклинания: Увеличение/уменьшение</content>
+  <content contentuid="h9aebcba6gaae9g5964g9d5bgc9fb49cf68e9" version="1">Ядро заклинания: Массовое исцеляющее слово</content>
+  <content contentuid="h9b43916bg40c7g5fc5gb310g8e3c5d1eaf55" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_ProtectionFromPoison"&gt;Защита от яда&lt;/LSTag&gt;.</content>
+  <content contentuid="h9f0156afgb42fg512egb61dgc648193984f5" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_FalseLife"&gt;Ложная жизнь&lt;/LSTag&gt;.</content>
+  <content contentuid="h9ff510c3g910cg535aga5d5g3f1d50b59200" version="1">Вы также можете сохранять заклинания мастера-оружейника 1–3 уровня в ядре заклинания.</content>
+  <content contentuid="ha3f2731dgc165g5232ga4b3g4f33249d6fd6" version="1">Ядро заклинания: Волшебное оружие</content>
+  <content contentuid="ha46065a5g2debg592bgb5efg756ed71b8658" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_Fireball"&gt;Огненный шар&lt;/LSTag&gt;.</content>
+  <content contentuid="ha5c0999dga889g52bfga01bg5d000179cf43" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Fly"&gt;Полёт&lt;/LSTag&gt;.</content>
+  <content contentuid="haa78df72g5a20g5331g9557geae25e3a5cea" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_LesserRestoration"&gt;Низшее восстановление&lt;/LSTag&gt;.</content>
+  <content contentuid="haeb48690g3c95g59cdgad5bg3c2a9d2c353f" version="1">Предмет хранения заклинаний: Мастер-оружейник</content>
+  <content contentuid="hb158d8c4gc9c8g53a7g85b3gf0eea96e403b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_SeeInvisibility"&gt;Видение невидимого&lt;/LSTag&gt;.</content>
+  <content contentuid="hb43ada5bg3defg5bedga683g5988f89bc7a6" version="1">Ядро заклинания: Ускорение</content>
+  <content contentuid="hb743d650gd26bg5636ga0beg7fdc37d0e93c" version="1">Ядро заклинания: Помощь</content>
+  <content contentuid="hb7c2d4f1g3a8eg4b62g9d15g6f0e2a9c4b01" version="1">Репликация брони</content>
+  <content contentuid="hb7c2d4f1g3a8eg4b62g9d15g6f0e2a9c4b02" version="1">Используйте дополнительный заряд «Репликации магического предмета», чтобы создать предмет брони.</content>
+  <content contentuid="hb7fcfbdfg18e3g5dc4ga630gf6f552e2b11d" version="1">Сохраните заклинание 1–3 уровня из списка заклинаний Мастера артиллерии в ядре заклинания.</content>
+  <content contentuid="hb9de464ag2eaeg5ac5g981bgcb8a42eac82b" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_ElementalWeapon_Acid"&gt;Стихийное оружие&lt;/LSTag&gt;.</content>
+  <content contentuid="hbaa4dbfdg8d99g5ff1gb636g3d0d5e940d8e" version="1">Ядро заклинания: Огненный шар</content>
+  <content contentuid="hbacb6a95g349bg5346g8a72gaf3861238124" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_FeatherFall"&gt;Плавное падение&lt;/LSTag&gt;.</content>
+  <content contentuid="hbd878503g5700g5680gb8b1gd7108a63d4a9" version="1">Сохраните заклинание 1–3 уровня из списка заклинаний изобретателя в ядре заклинания.</content>
+  <content contentuid="hbf6a2e9ag7905g5243g9101g149985f97892" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Aid"&gt;Помощь&lt;/LSTag&gt;.</content>
+  <content contentuid="hc14bb189geb38g50b1g8e74gb9434deeed85" version="1">Ядро заклинания: Убежище</content>
+  <content contentuid="hc2691301ga1e8g5333gb6a2g55e15cc78c4e" version="1">Ядро заклинания: Призыв заграждения</content>
+  <content contentuid="hc4a9e2b7g5d13g4f86g8a2cg3b7e1f0d9a01" version="1">Починка</content>
+  <content contentuid="hc4a9e2b7g5d13g4f86g8a2cg3b7e1f0d9a02" version="1">Почините конструкт, к которому вы прикасаетесь, восстанавливая [1]. Нельзя использовать в бою.</content>
+  <content contentuid="hc6b19314geefdg5261ga9b4g99a96e762832" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_AlterSelf"&gt;Смена обличья&lt;/LSTag&gt;.</content>
+  <content contentuid="hc730a46fgc6bfg5fe7ga4cdg1449c0b08c61" version="1">Ядро заклинания: Гипнотический узор</content>
+  <content contentuid="hc9e60cc5g7b2cg471bg8559ga6341cdff8a5" version="1">Вы сосредоточены на приказах, отданных вашей потусторонней пушке. Вы не можете использовать бонусное действие до начала вашего следующего хода.</content>
+  <content contentuid="hcd967e09g0cd4g5572g9058g1b8a873369e8" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Zone_TashasCausticBrew"&gt;Едкое варево Таши&lt;/LSTag&gt;.</content>
+  <content contentuid="hcda56989gb425g5209g93d0g6d575f3399cd" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Shout_DisguiseSelf"&gt;Маскировка&lt;/LSTag&gt;.</content>
+  <content contentuid="hcdc7c75cg6d5ag5dc1ga160gcb93d062dac1" version="1">Ядро заклинания: Скольжение</content>
+  <content contentuid="hcf60732eg825dg5453g94f2g5183766b3894" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Smite_Branding_Container"&gt;Сияющая кара&lt;/LSTag&gt;.</content>
+  <content contentuid="hcf8b6049g829cg52f2ga059g5a1adac5701a" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_RayOfSickness"&gt;Луч болезни&lt;/LSTag&gt;.</content>
+  <content contentuid="hd0adc5f4gdea5g51d8g8064g1b232793fc0d" version="1">Ядро заклинания: Раскалённый металл</content>
+  <content contentuid="hd2012f08g7e6cg51a3g8cfbg6fb3f7af9cff" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_GlyphOfWarding"&gt;Охранные руны&lt;/LSTag&gt;.</content>
+  <content contentuid="hd2c49c7dg1e21g5147ga94dg5ba34b9f6cc6" version="1">Создание предмета хранения заклинаний</content>
+  <content contentuid="hd48758a1g021ag5182gadeagf1cb4359843b" version="1">Ядро заклинания: Поспешное отступление</content>
+  <content contentuid="hd757c48dg5468g5723g8c63g4a6197835ed0" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_FlameArrows"&gt;Огненные стрелы&lt;/LSTag&gt;.</content>
+  <content contentuid="hd96bffe3gef1cg579dgafcbg41d3461325b9" version="1">Ядро заклинания: Исцеление ран</content>
+  <content contentuid="hda5eb150gc6b3g5002gbdc9g07d91e0bfb27" version="1">Ядро заклинания: Дыхание дракона</content>
+  <content contentuid="hda6037cbg5a3bg55a3g92fbgf792773eca66" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_DispelMagic_YMS"&gt;Рассеивание магии&lt;/LSTag&gt;.</content>
+  <content contentuid="hdb1c0f4ag233eg5eccg930cg2dbac311205f" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Invisibility"&gt;Невидимость&lt;/LSTag&gt;.</content>
+  <content contentuid="hde95497bg62a1g5808g995bg0b989c213755" version="1">Создание предмета хранения заклинаний: Алхимик</content>
+  <content contentuid="hdfc7630dg932cg5564g990dg6ceffa3fce8c" version="1">Ядро заклинания: Невидимость</content>
+  <content contentuid="he5cd4658g0d5ag5abbga644g5b2da2a9cb4c" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Zone_ConjureBarrage"&gt;Призыв заграждения&lt;/LSTag&gt;.</content>
+  <content contentuid="he6944042g35beg57acgb7cdgd4a596adf755" version="1">Вы можете потратить действие и ячейку заклинания соответствующего уровня, чтобы сохранить заклинание 1–3 уровня из списка заклинаний изобретателя в ядре заклинания. Вам не обязательно иметь это заклинание подготовленным.&lt;br&gt;&lt;br&gt;Любой может использовать ядро заклинания подобно свитку с заклинанием, чтобы сотворить хранящееся в нем заклинание один раз без затрат ячейки заклинания. Ядра заклинаний исчезают после завершения долгого отдыха.</content>
+  <content contentuid="he6a52dbfg8502g53d6gb42dg9c50fd9454f0" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Haste"&gt;Ускорение&lt;/LSTag&gt;.</content>
+  <content contentuid="he8bed946g2055g50d3gaa07gb9a0d9a7b911" version="1">Предмет хранения заклинаний: Алхимик</content>
+  <content contentuid="hebf0df91gdd4eg55e7g87efgcc9d0993b8c5" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Longstrider"&gt;Скороход&lt;/LSTag&gt;.</content>
+  <content contentuid="hed14e98cg475eg5999gad39g69e5000aba73" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_LightningArrow"&gt;Молниевая стрела&lt;/LSTag&gt;.</content>
+  <content contentuid="hedefb125g88efg5da5g85f9g5a9f633494fa" version="1">Ядро заклинания: Стихийное оружие</content>
+  <content contentuid="heeb98c32g8cabg51beg80c8ge6c2b661d1eb" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Projectile_AcidArrow"&gt;Кислотная стрела Мелфа&lt;/LSTag&gt;.</content>
+  <content contentuid="hf06c385egda27g5880g8b36gef191c4f6a41" version="1">Ядро заклинания: Смена обличья</content>
+  <content contentuid="hf50aabd5g0336g5b51gbcd5gb5a30691c5d8" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_EnhanceAbility_BullsStrength"&gt;Усиление характеристики&lt;/LSTag&gt;.</content>
+  <content contentuid="hf70ad08eg86f9g57eegadbdgcaed211edf79" version="1">Создать ядро заклинания, содержащее заклинание &lt;LSTag Type="Spell" Tooltip="Target_Grease"&gt;Скольжение&lt;/LSTag&gt;.</content>
+  <content contentuid="hf832eb43g698dg50b0g8e8cg739383e1c30a" version="1">Ядро заклинания: Скороход</content>
+  <content contentuid="hfa5b1c3ega7d2g4e91g8b0cg1d9a7f3e6c01" version="1">Дает вам или другому существу бонус к следующей проверке характеристики, равный вашему модификатору интеллекта (минимум +1).</content>
+  <content contentuid="hfa5b1c3ega7d2g4e91g8b0cg1d9a7f3e6c02" version="1">Получает бонус к следующей проверке характеристики, равный модификатору интеллекта существа, наложившего этот эффект (минимум +1).</content>
+  <content contentuid="hfbf36f62g94dag5db9g90eaga13ad78ccc88" version="1">Ядро заклинания: Охранные руны</content>
+  <content contentuid="hfe71d18cg3574g537fg89f1gccdefa37f164" version="1">Ядро заклинания: Сокрушительный прыжок</content>
+  <content contentuid="hff1a4079gc2d5g5b0cg8bceg4ed69be4aa78" version="1">Ядро заклинания: Аура жизненной силы</content>
+  <content contentuid="hfffdc500g25b6g5d2dg94bcg41e2b9ade983" version="1">Ядро заклинания: Разбивающий звук</content>
 </contentList>
