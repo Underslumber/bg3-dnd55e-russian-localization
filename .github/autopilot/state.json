@@ -1,10 +1,10 @@
 {
   "upstream": {
     "english_xml_url": "https://raw.githubusercontent.com/Yoonmoonsik/dnd55e/main/Mods/DnD2024_897914ef-5c96-053c-44af-0be823f895fe/Localization/English/english.xml",
-    "last_processed_sha256": "b5eb8c9cbd42181f3eae5e4718d7bae2af1e2b3fd3f377692da6115a513471b5",
-    "last_processed_commit_sha": "44ee1dc80520f7d35a2359047931400440e2e51d",
-    "last_processed_at": "2026-12-28T20:18:51.052213+00:00",
-    "last_seen_etag": "\"510d7d5464bd7ffa858ec309aae7c2daea086ca55541d9696d43caf5cca451fc\"",
+    "last_processed_sha256": "e3a8170f783582220dd1060423b9e6d49538846de016e03297f12bf089c75712",
+    "last_processed_commit_sha": "4f666caf04e20480f731988438133f9df5f77717",
+    "last_processed_at": "2027-01-01T18:36:54.320117+00:00",
+    "last_seen_etag": "\"0427fa6513b55c86eaf0ea4cfbd8533133572a3aa3f49010d81ad6a4b455774f\"",
     "last_seen_last_modified": ""
   },
   "release": {
