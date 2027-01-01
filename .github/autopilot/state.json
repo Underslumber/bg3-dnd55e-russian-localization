@@ -8,13 +8,13 @@
     "last_seen_last_modified": ""
   },
   "release": {
-    "last_tag": "v0.9.1",
-    "last_release_commit": "44ee1dc80520f7d35a2359047931400440e2e51d",
+    "last_tag": "v0.10.0",
+    "last_release_commit": "6f4ba7eaa62027f522a39d2f85793129489b5c13",
     "version_policy": {
       "mode": "upstream_semver",
       "baseline_tag": "v0.4.0",
-      "parent_version": "4.16.7.24",
-      "parent_version64": "146367002921926680"
+      "parent_version": "4.17.1.3",
+      "parent_version64": "146507727525380099"
     }
   }
 }
