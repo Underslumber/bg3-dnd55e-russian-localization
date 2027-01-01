@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -123,3 +124,53 @@ def test_general_spell_slots_mapping_rejects_missing_required_words(translated_t
             translated_text,
             {"Spell Slots": "Ячейки заклинаний"},
         )
+
+
+def test_source_credits_are_kept_out_of_model_output(monkeypatch):
+    body = '<LSTag Tooltip="Damage">Damage</LSTag> [1]'
+    ru = '<LSTag Tooltip="Damage">Урон</LSTag> [1]'
+    batch = [
+        {"contentuid": "a", "englishText": body + "<br><br>Source: Player's Handbook"},
+        {"contentuid": "b", "englishText": body + "<br><br>Source: Player’s Handbook (2014)",
+         "oldRussianText": ru + "<br><br>Источник: Книга игрока"},
+    ]
+
+    def respond(**kwargs):
+        sent = json.loads(kwargs["messages"][1]["content"].split("Input:\n")[1])
+        assert sent == [{"id": "a", "english": body}, {"id": "b", "english": body, "old_ru": ru}]
+        result = [{"id": key, "ru": ru} for key in ("b", "a")]
+        return {"choices": [{"message": {"content": json.dumps(result)}}]}
+
+    monkeypatch.setattr(MODULE, "post_openrouter", respond)
+    translations, _ = MODULE.translate_batch(batch, {}, {}, {}, "test", "", 1, {}, False)
+    assert translations == {
+        "a": ru + "<br><br>Источник: Книга игрока",
+        "b": ru + "<br><br>Источник: Книга игрока (2014)",
+    }
+
+
+def test_unknown_source_and_untranslated_body_still_require_translation():
+    unknown = "Damage<br><br>Source: Player's Unknown Book"
+    assert MODULE.split_source_credit(unknown) == (unknown, "")
+    with pytest.raises(ValueError, match="suspicious untranslated words"):
+        MODULE.assert_translation_quality("a", "Damage", "Урон Player's", {})
+    filled, _, pending = MODULE.prefill_jobs(
+        [{"contentuid": "b", "englishText": "Source: Player's Handbook"}], {}, {}
+    )
+    assert filled == {"b": "Источник: Книга игрока"}
+    assert not pending
+
+
+def test_changed_versions_do_not_reuse_their_own_obsolete_translation(tmp_path):
+    en = tmp_path / "english.xml"
+    ru = tmp_path / "russian.xml"
+    xml = '<contentList><content contentuid="a" version="{}">{}</content></contentList>'
+    en.write_text(xml.format(2, "Three spells"), encoding="utf-8")
+    ru.write_text(xml.format(1, "Два заклинания"), encoding="utf-8")
+    entry = {"contentuid": "a", "englishText": "Three spells", "version": "2",
+             "text": "Два заклинания", "oldRussianText": "Два заклинания"}
+    edited = dict(entry, contentuid="b", text="Три заклинания")
+    jobs, _ = MODULE.build_jobs({"updates": [entry, edited]}, False, {})
+    memory = MODULE.build_exact_translation_memory(en, ru)
+    _, _, pending = MODULE.prefill_jobs(jobs, memory, {})
+    assert [job["contentuid"] for job in pending] == ["a"]

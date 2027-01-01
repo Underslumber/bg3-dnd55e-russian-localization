@@ -32,6 +32,38 @@ FREE_DEFAULT_MAX_BATCH_CHARS = 3000
 FREE_DEFAULT_RETRIES = 4
 REQUEST_TIMEOUT_SECONDS = 120
 
+# Only exact, standalone source paragraphs. A book title in running text
+# still needs a contextual translation and the normal quality checks.
+SOURCE_TITLES = {
+    "Player's Handbook": "Книга игрока",
+    "Player's Handbook (2014)": "Книга игрока (2014)",
+    "Arcana Unleashed": "Высвобожденная магия",
+    "Forgotten Realms: Heroes of Faerûn": "Забытые Королевства: Герои Фейруна",
+    "The Crooked Moon Part One: Player Options & Campaign Setting": "Кривая Луна, часть первая: Опции игрока и сеттинг кампании",
+    "D&D: World of Warcraft Gameplay Expansion": "D&D: Мир военного ремесла — Игровое расширение",
+    "Astarion's Book of Hungers": "Книга голода Астариона",
+    "Xanathar's Guide to Everything": "Руководство Занатара обо всем",
+    "Bigby Presents: Glory of the Giants": "Бигби представляет: Слава великанов",
+    "Tasha's Cauldron of Everything": "Котел Таши со всякой всячиной",
+    "Eberron: Forge of the Artificer": "Эберрон: Кузница изобретателя",
+    "Ravenloft: The Horrors Within": "Равенлофт: Ужасы внутри",
+    "Dungeon Master's Guide (2014)": "Руководство Мастера (2014)",
+    "Sword Coast Adventurer's Guide": "Путеводитель искателя приключений по Побережью Мечей",
+    "Unearthed Arcana": "Раскопанные тайны",
+    "Grim Hollow: Player's Guide": "Мрачная Лощина: Руководство игрока",
+    "Exploring Eberron": "Исследуя Эберрон",
+}
+
+
+def split_source_credit(text: str) -> tuple[str, str]:
+    body, separator, credit = text.rpartition("<br><br>")
+    if credit.startswith("Source: "):
+        title = SOURCE_TITLES.get(credit[8:].strip().replace("’", "'"))
+        if title:
+            return body, f"{separator}Источник: {title}"
+    return text, ""
+
+
 SYSTEM_PROMPT = (
     "You are a professional video game translator.\n\n"
     "Context: Baldur's Gate 3, DnD 5.5e terminology.\n\n"
@@ -473,7 +505,7 @@ def build_exact_translation_memory(english_path: Path, russian_path: Path) -> di
 
     for content_uid, english_entry in english_entries.items():
         russian_entry = russian_entries.get(content_uid)
-        if russian_entry is None:
+        if russian_entry is None or russian_entry["version"] != english_entry["version"]:
             continue
 
         english_text = normalize_multiline_text(english_entry["text"]).strip()
@@ -662,8 +694,8 @@ def build_jobs(
             version = str(entry.get("version", "")).strip()
             english_text = normalize_multiline_text(entry.get("englishText", ""))
             current_text = normalize_multiline_text(entry.get("text", ""))
-            previous_russian_text = normalize_multiline_text(entry.get("russianText", ""))
             old_russian_text = normalize_multiline_text(entry.get("oldRussianText", ""))
+            previous_russian_text = normalize_multiline_text(entry.get("russianText", old_russian_text))
 
             if not content_uid:
                 raise ValueError(f"Candidates section '{section_name}' contains empty 'contentuid'.")
@@ -710,6 +742,11 @@ def prefill_jobs(
                 english_text=english_text,
                 translated_text=reference_translation_by_uid[content_uid],
             )
+            continue
+
+        body, credit = split_source_credit(english_text)
+        if not body and credit:
+            prefilled_translations[content_uid] = credit
             continue
 
         if english_text in exact_translation_memory:
@@ -1011,16 +1048,21 @@ def translate_batch(
     is_free_model_runtime: bool,
 ) -> tuple[dict[str, str], dict[str, Any]]:
     items: list[dict[str, str]] = []
+    credits: dict[str, str] = {}
     for job in batch:
-        item: dict[str, str] = {"id": job["contentuid"], "english": job["englishText"]}
+        body, credit = split_source_credit(job["englishText"])
+        item: dict[str, str] = {"id": job["contentuid"], "english": body}
+        credits[item["id"]] = credit
         old_ru = job.get("oldRussianText", "").strip()
+        if credit:
+            old_ru = old_ru.rsplit("<br><br>Источник: ", 1)[0]
         if old_ru:
             item["old_ru"] = old_ru
         items.append(item)
     relevant_official_glossary, relevant_secondary_glossary, combined_relevant_glossary = select_relevant_glossaries(
         official_glossary,
         secondary_glossary,
-        [job["englishText"] for job in batch],
+        [item["english"] for item in items],
     )
     user_prompt = build_user_prompt(
         items,
@@ -1084,7 +1126,7 @@ def translate_batch(
                     translated_text=normalized_translation,
                     relevant_glossary=relevant_terms,
                 )
-                translations[item_id] = normalized_translation
+                translations[item_id] = normalized_translation + credits[item_id]
 
             actual_cost = parse_decimal(generation_stats.get("total_cost"))
             native_prompt_tokens = int(generation_stats.get("native_tokens_prompt") or 0)
