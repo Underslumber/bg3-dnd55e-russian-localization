@@ -8322,4 +8322,10 @@
   <content contentuid="hf745d43age870g4b7dgb5e8gc3f56ed123b2" version="1">Ваш размер увеличивается на одну категорию. Ваше оружие и безоружные удары наносят дополнительные [1] урона.</content>
   <content contentuid="hfa094fe3g9a30g4d11gba88gcec698e0621e" version="1">Ударьте по земле с громоподобной дрожью и увеличьтесь в размере на одну категорию на 10 минут. Каждое существо в пределах [1] от вас должно пройти испытание ловкости или оказаться в состоянии распластанности. Пока вы увеличены, ваше оружие и безоружные удары наносят дополнительные [2] урона.</content>
   <content contentuid="hfad37991gbe9ag4d35g8390ge55b4017044a" version="1">Множество путей к погибели</content>
+  <content contentuid="h1e2a483cgf50dg43f1g9912gcd89ea80fb03" version="1">Юань-ти обладают человекоподобным обликом со змеиными чертами, такими как чешуйчатая кожа, раздвоенные языки и вертикальные зрачки. Их народ променял часть своей человечности на хитрость и яд змей.&lt;br&gt;&lt;br&gt;Источник: Морденкайнен представляет: Монстры Мультивселенной</content>
+  <content contentuid="h508425a0g46b9g48f2g984dgc33218d9aebd" version="1">Вы совершаете &lt;LSTag Tooltip="SavingThrow"&gt;испытания&lt;/LSTag&gt; против заклинаний с &lt;LSTag Tooltip="Advantage"&gt;преимуществом&lt;/LSTag&gt;.</content>
+  <content contentuid="h7185228agc5aag4c3dg8f89g9c75b26ed68b" version="1">Вы совершаете с &lt;LSTag Tooltip="Advantage"&gt;преимуществом&lt;/LSTag&gt; &lt;LSTag Tooltip="SavingThrow"&gt;испытания&lt;/LSTag&gt;, чтобы избежать или прекратить состояние &lt;LSTag Type="Status" Tooltip="POISONED"&gt;Отравление&lt;/LSTag&gt; на себе.</content>
+  <content contentuid="h7e840ca7gea1ag412ag8545g43f3b1e97d37" version="1">Сопротивляемость ядам</content>
+  <content contentuid="h9047d3f5gcfe8g48c7g9b1bg8b65bbd25d79" version="1">Змеиное накладывание заклинаний: Луч болезни</content>
+  <content contentuid="hc9921afbg8bf5g4033g8361gb167afb9575c" version="1">Юань-ти</content>
 </contentList>

@@ -1,20 +1,20 @@
 {
   "upstream": {
     "english_xml_url": "https://raw.githubusercontent.com/Yoonmoonsik/dnd55e/main/Mods/DnD2024_897914ef-5c96-053c-44af-0be823f895fe/Localization/English/english.xml",
-    "last_processed_sha256": "ef3f347caf1aad6760899e305a3682ee38503446ed90fc18053d3abf78dbce14",
-    "last_processed_commit_sha": "3448ee5299919e921a6cc3a83f5a7a2e231d7fa5",
-    "last_processed_at": "2027-01-01T19:31:59.946617+00:00",
-    "last_seen_etag": "\"3cc62d9ec15edfb34d7d6b13a725f069016ae5966f433bb259a7ad6f930f0d90\"",
+    "last_processed_sha256": "f8a195de62ca62ee4c8470718553a865a7899c9a50619d74dc5105fe1de1e0f9",
+    "last_processed_commit_sha": "8d2483e686449a4b5069a216630c2b944c17a940",
+    "last_processed_at": "2027-01-02T09:16:49.559387+00:00",
+    "last_seen_etag": "\"33ecd97aac4151005ae37d43f30cd86eb4caa0a2768921548172daffab716756\"",
     "last_seen_last_modified": ""
   },
   "release": {
-    "last_tag": "v0.10.1",
-    "last_release_commit": "3448ee5299919e921a6cc3a83f5a7a2e231d7fa5",
+    "last_tag": "v0.10.2",
+    "last_release_commit": "8d2483e686449a4b5069a216630c2b944c17a940",
     "version_policy": {
       "mode": "upstream_semver",
       "baseline_tag": "v0.4.0",
-      "parent_version": "4.17.6.3",
-      "parent_version64": "146507738262798339"
+      "parent_version": "4.17.9.3",
+      "parent_version64": "146507744705249283"
     }
   }
 }
